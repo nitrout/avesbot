@@ -1,5 +1,7 @@
 package de.avesbot.model;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.List;
 
 /**
@@ -20,10 +22,7 @@ public record RoleplayCharacter(Long id, String name, Ruleset ruleset, byte cou,
 
 	/**
 	 * represents one of the spellcaster (dis)advantages.
-	 *
-	 * @deprecated replaced with Vantage
 	 */
-	@Deprecated
 	public enum SpellcasterMod {
 		NONE, WILD, SOLID
 	}
@@ -170,19 +169,15 @@ public record RoleplayCharacter(Long id, String name, Ruleset ruleset, byte cou,
 	}
 
 	/**
-	 * @deprecated use method hasVantage instead
 	 * @return the clumsy
 	 */
-	@Deprecated
 	public boolean isClumsy() {
 		return this.hasVantage("Tollpatsch");
 	}
 
 	/**
-	 * @deprecated use method hasVantage instead
 	 * @return the spellcasterMod
 	 */
-	@Deprecated
 	public SpellcasterMod getSpellcasterMod() {
 		if (this.hasVantage("Feste Matrix")) {
 			return SpellcasterMod.SOLID;
@@ -223,6 +218,7 @@ public record RoleplayCharacter(Long id, String name, Ruleset ruleset, byte cou,
 		return this.specials.stream().anyMatch(special -> special.name().equals(specialName));
 	}
 
+	@NotNull
 	@Override
 	public String toString() {
 
@@ -233,8 +229,8 @@ public record RoleplayCharacter(Long id, String name, Ruleset ruleset, byte cou,
 	/**
 	 * Returns a string with the trial attribute values of the character.
 	 *
-	 * @param t
-	 * @return
+	 * @param t the trial
+	 * @return the character values of trial as string
 	 */
 	public String getTrialValues(Trial t) {
 

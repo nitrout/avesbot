@@ -34,7 +34,7 @@ public class RollAttributeCallable extends RollCallable implements RoleplayChara
 	
 	/**
 	 * Creates a new attribute trial callable.
-	 * @param event
+	 * @param event the command
 	 */
 	public RollAttributeCallable(SlashCommandInteractionEvent event) {
 		super(event);
@@ -43,7 +43,6 @@ public class RollAttributeCallable extends RollCallable implements RoleplayChara
 	/**
 	 * Executes the callable.
 	 * @return the result
-	 * @throws Exception 
 	 */
 	@Override
 	public String call() throws Exception {
